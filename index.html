@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Blade | Responsive Modern Barbershop</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --primary-gold: #c5a059;
+            --primary-hover: #e0b976;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --nav-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(10, 10, 10, 0.98);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        /* Desktop Links */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-white);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            z-index: 1100;
+        }
+
+        .icon-container {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-white);
+            transition: var(--transition);
+        }
+        .icon-container:hover { color: var(--primary-gold); }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--primary-gold);
+            color: var(--bg-dark);
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Burger Menu Icon */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-white);
+            transition: var(--transition);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            transition: 0.5s ease-in-out;
+            z-index: 1050;
+        }
+
+        .mobile-menu.active { left: 0; }
+
+        .mobile-menu a {
+            font-size: 1.8rem;
+            color: var(--text-white);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Drawers --- */
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: #0f0f0f;
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.9);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .drawer.open { right: 0; }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.open { display: block; }
+
+        /* --- Layout & Sections --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--nav-height) + 2rem) 5% 4rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .btn-gold { background: var(--primary-gold); color: var(--bg-dark); }
+        .btn-gold:hover { background: var(--primary-hover); transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); }
+        .btn-outline:hover { background: var(--primary-gold); color: var(--bg-dark); }
+
+        section { display: none; animation: fadeIn 0.6s ease; }
+        section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(10,10,10,1)), 
+                        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1950&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero h1 { font-size: clamp(2rem, 10vw, 5rem); color: var(--primary-gold); margin-bottom: 1rem; }
+        .hero p { max-width: 600px; color: #ccc; margin-bottom: 2.5rem; font-size: 1.1rem; }
+
+        /* --- Grid & Cards --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .item-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid #1a1a1a;
+            position: relative;
+        }
+        .item-card:hover { transform: translateY(-10px); border-color: var(--primary-gold); }
+
+        .item-img-box { width: 100%; height: 250px; overflow: hidden; }
+        .item-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .item-card:hover .item-img { transform: scale(1.1); }
+
+        .item-content { padding: 1.5rem; text-align: center; }
+        .item-price { color: var(--primary-gold); font-size: 1.3rem; font-weight: bold; margin: 0.5rem 0; }
+
+        /* --- Footer --- */
+        footer {
+            background: #050505;
+            padding: 5rem 5% 2rem;
+            border-top: 1px solid #1a1a1a;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-col h4 { color: var(--primary-gold); margin-bottom: 1.5rem; letter-spacing: 2px; }
+        .footer-col p, .footer-col li { color: var(--text-gray); margin-bottom: 1rem; font-size: 0.9rem; list-style: none; }
+        .footer-col a { color: inherit; text-decoration: none; transition: 0.3s; cursor: pointer; }
+        .footer-col a:hover { color: var(--primary-gold); }
+
+        .social-box { display: flex; gap: 1.2rem; margin-top: 1.5rem; }
+        .social-box i { font-size: 1.2rem; cursor: pointer; transition: 0.3s; }
+        .social-box i:hover { color: var(--primary-gold); transform: translateY(-3px); }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .burger { display: flex; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 0.9rem; }
+            .hero-btns { flex-direction: column; width: 100%; gap: 1rem; }
+            .btn { width: 100%; }
+            .drawer { width: 100%; }
+            .container { padding-top: calc(var(--nav-height) + 1rem); }
+        }
+
+        /* Utils */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-gold);
+            color: black;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            display: none;
+            z-index: 3000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        /* --- Gallery Page Styles --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="notification" class="notification">Item added!</div>
+
+    <div class="overlay" id="global-overlay" onclick="closeAll()"></div>
+
+    <!-- Burger Menu Content -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('services')">Services</a>
+        <a onclick="showPage('ourWork')">Our Work</a>
+        <a onclick="showPage('shop')">Shop</a>
+        <a onclick="showPage('about')">About Us</a>
+    </div>
+
+    <!-- Booking Drawer -->
+    <div id="drawer-booking" class="drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h3>Your Appointments</h3>
+            <i data-lucide="x" onclick="closeAll()" style="cursor:pointer"></i>
+        </div>
+        <div id="booking-list-items" style="flex-grow:1; overflow-y:auto;"></div>
+        <div style="padding-top:1.5rem; border-top:1px solid #333;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+                <span>Subtotal</span>
+                <span id="booking-total" style="color:var(--primary-gold); font-weight:bold;">$0.00</span>
+            </div>
+            <button class="btn btn-gold" style="width:100%" onclick="goToFinalStep('booking')">Book Now</button>
+        </div>
+    </div>
+
+    <!-- Shop Drawer -->
+    <div id="drawer-shop" class="drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h3>Shopping Bag</h3>
+            <i data-lucide="x" onclick="closeAll()" style="cursor:pointer"></i>
+        </div>
+        <div id="shop-list-items" style="flex-grow:1; overflow-y:auto;"></div>
+        <div style="padding-top:1.5rem; border-top:1px solid #333;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+                <span>Subtotal</span>
+                <span id="shop-total" style="color:var(--primary-gold); font-weight:bold;">$0.00</span>
+            </div>
+            <button class="btn btn-gold" style="width:100%" onclick="goToFinalStep('shop')">Checkout</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo" onclick="showPage('home')">
+            <i data-lucide="scissors"></i> GOLDEN BLADE
+        </div>
+
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')" id="link-home" class="active">Home</a></li>
+            <li><a onclick="showPage('services')" id="link-services">Services</a></li>
+            <li><a onclick="showPage('ourWork')" id="link-services">Our Work</a></li>
+            <li><a onclick="showPage('shop')" id="link-shop">Shop</a></li>
+            <li><a onclick="showPage('about')" id="link-about">About</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="icon-container" onclick="toggleDrawer('booking')">
+                <i data-lucide="calendar"></i>
+                <span class="badge" id="booking-badge">0</span>
+            </div>
+            <div class="icon-container" onclick="toggleDrawer('shop')">
+                <i data-lucide="shopping-bag"></i>
+                <span class="badge" id="shop-badge">0</span>
+            </div>
+            <div class="burger" id="burger-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page: Home -->
+    <section id="page-home" class="active">
+        <div class="hero">
+            <h1>Master Grooming</h1>
+            <p>Define your style with the city's most prestigious barbers. Precision cuts, luxury treatment, and unmatched character.</p>
+            <div class="hero-btns" style="display:flex; gap:1.2rem;">
+                <button class="btn btn-gold" onclick="showPage('services')">Book Now</button>
+                <button class="btn btn-outline" onclick="showPage('shop')">Store</button>
+            </div>
+        </div>
+
+        <div class="container" style="padding-top: 5rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" style="width:100%; border-radius: 12px;">
+                <div>
+                    <h2 style="color: var(--primary-gold); font-size: 2.8rem; margin-bottom: 1.5rem;">Legacy of Excellence</h2>
+                    <p style="color: #aaa; margin-bottom: 2rem;">Since 2015, Golden Blade has been the sanctuary for men who appreciate the finer things in life. Our barbers are trained in traditional Italian techniques mixed with modern street style.</p>
+                    <div style="display:flex; gap: 3rem;">
+                        <div><h3 style="color:var(--primary-gold)">15k+</h3><p style="font-size:0.8rem">Cuts Done</p></div>
+                        <div><h3 style="color:var(--primary-gold)">12</h3><p style="font-size:0.8rem">Artists</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 style="text-align:center; color:var(--primary-gold); margin-bottom:3rem;">Our Headquarters</h2>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div style="background:var(--bg-card); padding:2rem; border-radius:12px; text-align:center;">
+                    <i data-lucide="map-pin" style="color:var(--primary-gold); margin-bottom:1rem"></i>
+                    <h4>Address</h4>
+                    <p style="font-size:0.9rem">742 Barber St, Manhattan, NY 10012</p>
+                </div>
+                <div style="background:var(--bg-card); padding:2rem; border-radius:12px; text-align:center;">
+                    <i data-lucide="clock" style="color:var(--primary-gold); margin-bottom:1rem"></i>
+                    <h4>Hours</h4>
+                    <p style="font-size:0.9rem">Daily: 09:00 AM - 10:00 PM</p>
+                </div>
+                <div style="background:var(--bg-card); padding:2rem; border-radius:12px; text-align:center;">
+                    <i data-lucide="phone" style="color:var(--primary-gold); margin-bottom:1rem"></i>
+                    <h4>Contact</h4>
+                    <p style="font-size:0.9rem">+1 800 GOLD BLADE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page: Services -->
+    <section id="page-services">
+        <div class="container">
+            <h2 style="text-align:center; color:var(--primary-gold); margin-bottom:3rem;">Signature Services</h2>
+            <div class="grid-layout" id="services-grid"></div>
+        </div>
+    </section>
+     <!-- Page: Gallery (New Page) -->
+    <section id="page-ourWork">
+        <div class="container">
+            <h2 style="text-align:center; color:var(--primary-gold); margin-bottom:1rem;">Our Portfolio</h2>
+            <p style="text-align:center; color:#888; margin-bottom:4rem;">A glimpse into the craftsmanship we provide daily.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Classic Pompadour">
+                    <div class="gallery-overlay">
+                        <h4 style="color:var(--primary-gold)">Classic Pompadour</h4>
+                        <p style="font-size:0.8rem">Precise side fade with a voluminous top.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://t4.ftcdn.net/jpg/04/69/68/17/360_F_469681744_FZWt6LKXLoCU4XVv8Cjx6ZFmwNlNLm7x.jpg" alt="Beard Sculpting">
+                    <div class="gallery-overlay">
+                        <h4 style="color:var(--primary-gold)">Sharp Beard Design</h4>
+                        <p style="font-size:0.8rem">Linework and detailing with straight razor.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Modern Fade">
+                    <div class="gallery-overlay">
+                        <h4 style="color:var(--primary-gold)">Urban Skin Fade</h4>
+                        <p style="font-size:0.8rem">Seamless blending for a sharp look.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80" alt="Executive Cut">
+                    <div class="gallery-overlay">
+                        <h4 style="color:var(--primary-gold)">Executive Side Part</h4>
+                        <p style="font-size:0.8rem">A timeless look for the boardroom.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlZYDP_50_rnSSADZrd5VJXhZOfDXVPPRSfA&s" alt="Towel Shave">
+                    <div class="gallery-overlay">
+                        <h4 style="color:var(--primary-gold)">Hot Towel Ritual</h4>
+                        <p style="font-size:0.8rem">Traditional relaxation and skin care.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1590540179852-2110a54f813a?auto=format&fit=crop&w=600&q=80" alt="Details">
+                    <div class="gallery-overlay">
+                        <h4 style="color:var(--primary-gold)">Micro Detailing</h4>
+                        <p style="font-size:0.8rem">It's all in the final touches.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Page: Shop -->
+    <section id="page-shop">
+        <div class="container">
+            <h2 style="text-align:center; color:var(--primary-gold); margin-bottom:3rem;">Grooming Arsenal</h2>
+            <div class="grid-layout" id="shop-grid"></div>
+        </div>
+    </section>
+
+    <!-- Page: About -->
+    <section id="page-about">
+        <div class="container" style="text-align:center;">
+            <h2 style="color:var(--primary-gold); font-size:3rem; margin-bottom:1.5rem;">The Golden Story</h2>
+            <p style="max-width:800px; margin: 0 auto 3rem; color:#aaa;">Golden Blade started as a small one-chair shop in the heart of the city. Today, it stands as a symbol of masculinity and precision, serving thousands of gentlemen every year.</p>
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80" style="width:100%; max-height:500px; object-fit:cover; border-radius:15px;">
+        </div>
+    </section>
+
+    <!-- Page: Checkout -->
+    <section id="page-checkout">
+        <div class="container">
+            <h2 id="checkout-title" style="color:var(--primary-gold); margin-bottom:2.5rem;">Finalize Your Order</h2>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div style="background:var(--bg-card); padding:2rem; border-radius:12px;">
+                    <form onsubmit="handleFinish(event)">
+                        <div style="margin-bottom:1.2rem;">
+                            <label style="display:block; font-size:0.8rem; margin-bottom:0.5rem; color:var(--primary-gold);">FULL NAME</label>
+                            <input type="text" required style="width:100%; padding:1rem; background:#080808; border:1px solid #222; color:white; border-radius:4px;">
+                        </div>
+                        <div style="margin-bottom:1.2rem;">
+                            <label style="display:block; font-size:0.8rem; margin-bottom:0.5rem; color:var(--primary-gold);">PHONE</label>
+                            <input type="tel" required style="width:100%; padding:1rem; background:#080808; border:1px solid #222; color:white; border-radius:4px;">
+                        </div>
+                        <div id="booking-fields">
+                            <label style="display:block; font-size:0.8rem; margin-bottom:0.5rem; color:var(--primary-gold);">PICK DATE & TIME</label>
+                            <input type="datetime-local" style="width:100%; padding:1rem; background:#080808; border:1px solid #222; color:white; border-radius:4px;">
+                        </div>
+                        <button class="btn btn-gold" style="width:100%; margin-top:2rem;">Confirm Now</button>
+                    </form>
+                </div>
+                <div style="background:var(--bg-card); padding:2rem; border-radius:12px;">
+                    <h4 style="margin-bottom:1.5rem;">Summary</h4>
+                    <div id="summary-content"></div>
+                    <div style="margin-top:2rem; padding-top:1rem; border-top:1px solid #222; display:flex; justify-content:space-between; font-weight:bold; font-size:1.4rem;">
+                        <span>Total</span>
+                        <span id="grand-total" style="color:var(--primary-gold)">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom:1.5rem">
+                    <i data-lucide="scissors"></i> GOLDEN BLADE
+                </div>
+                <p>Excellence in every cut. The premier grooming destination for the modern gentleman who demands the best.</p>
+                <div class="social-box">
+                    <i data-lucide="instagram"></i>
+                    <i data-lucide="twitter"></i>
+                    <i data-lucide="facebook"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('services')">Services</a></li>
+                <li><a onclick="showPage('shop')">Store</a></li>
+                <li><a onclick="showPage('about')">Our Team</a></li>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Join the circle for exclusive grooming tips and event invites.</p>
+                <div style="display:flex; margin-top:1rem;">
+                    <input type="email" placeholder="Your Email" style="padding:0.7rem; border:none; background:#111; color:white; border-radius:4px 0 0 4px; width:100%;">
+                    <button class="btn-gold" style="padding:0 1rem; border-radius:0 4px 4px 0;">GO</button>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:4rem; padding-top:2rem; border-top:1px solid #111; font-size:0.75rem; color:#444;">
+            &copy; 2024 GOLDEN BLADE LUXURY GROOMING. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        const SERVICES = [
+            { id: 's1', name: 'Signature Fade', price: 40.00, img: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=400&q=80' },
+            { id: 's2', name: 'Hot Towel Shave', price: 30.00, img: 'https://img.freepik.com/free-photo/man-barbershop-salon-doing-haircut-beard-trim_1303-20953.jpg?w=360' },
+            { id: 's3', name: 'Beard Trim & Shape', price: 20.00, img: 'https://images.unsplash.com/photo-1589710751893-f9a6770ad71b?auto=format&fit=crop&w=400&q=80' },
+            { id: 's4', name: 'Full Executive Package', price: 95.00, img: 'https://aluxspalon.com/wp-content/uploads/2024/12/shutterstock_544510243-1024x683.jpg' }
+        ];
+
+        const PRODUCTS = [
+            { id: 'p1', name: 'High-Hold Clay', price: 22.00, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrfx9XofiJHcQVSzVCXNYFfI7qn2xI2xMPGA&s' },
+            { id: 'p2', name: 'Sandalwood Beard Oil', price: 35.00, img: 'https://nourishmantra.com/cdn/shop/files/Mainimages_800x800.png?v=1746183546' },
+            { id: 'p3', name: 'Revitalizing Shampoo', price: 18.00, img: 'https://images.unsplash.com/photo-1552046122-03184de85e08?auto=format&fit=crop&w=400&q=80' },
+            { id: 'p4', name: 'Barber Grade Comb', price: 15.00, img: 'https://images.unsplash.com/photo-1590540179852-2110a54f813a?auto=format&fit=crop&w=400&q=80' }
+        ];
+
+        let bookingCart = JSON.parse(localStorage.getItem('GB_booking')) || [];
+        let shopCart = JSON.parse(localStorage.getItem('GB_shop')) || [];
+        let activeProcess = 'booking';
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const burger = document.getElementById('burger-btn');
+            menu.classList.toggle('active');
+            // Animate burger icon
+            const spans = burger.querySelectorAll('span');
+            if(menu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`page-${id}`).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const link = document.getElementById(`link-${id}`);
+            if(link) link.classList.add('active');
+
+            closeAll();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function toggleDrawer(type) {
+            closeAll();
+            document.getElementById(`drawer-${type}`).classList.add('open');
+            document.getElementById('global-overlay').classList.add('open');
+            renderUI();
+        }
+
+        function closeAll() {
+            document.querySelectorAll('.drawer').forEach(d => d.classList.remove('open'));
+            document.getElementById('global-overlay').classList.remove('open');
+            document.getElementById('mobile-menu').classList.remove('active');
+            // Reset burger
+            const spans = document.querySelectorAll('.burger span');
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+
+        function addToBooking(id) {
+            const item = SERVICES.find(s => s.id === id);
+            bookingCart.push({...item, uid: Date.now()});
+            updateStorage();
+            notify(`Reserved: ${item.name}`);
+        }
+
+        function addToShop(id) {
+            const item = PRODUCTS.find(p => p.id === id);
+            shopCart.push({...item, uid: Date.now()});
+            updateStorage();
+            notify(`Added: ${item.name}`);
+        }
+
+        function removeItem(type, uid) {
+            if(type === 'booking') bookingCart = bookingCart.filter(i => i.uid !== uid);
+            else shopCart = shopCart.filter(i => i.uid !== uid);
+            updateStorage();
+        }
+
+        function updateStorage() {
+            localStorage.setItem('GB_booking', JSON.stringify(bookingCart));
+            localStorage.setItem('GB_shop', JSON.stringify(shopCart));
+            renderUI();
+        }
+
+        function notify(msg) {
+            const n = document.getElementById('notification');
+            n.innerText = msg;
+            n.style.display = 'block';
+            setTimeout(() => n.style.display = 'none', 2500);
+        }
+
+        function renderUI() {
+            document.getElementById('booking-badge').innerText = bookingCart.length;
+            document.getElementById('shop-badge').innerText = shopCart.length;
+
+            const bList = document.getElementById('booking-list-items');
+            bList.innerHTML = bookingCart.map(i => itemRowHtml(i, 'booking')).join('') || '<p style="color:#444; text-align:center; padding:2rem;">No services added.</p>';
+            const bTotal = bookingCart.reduce((a,b) => a + b.price, 0);
+            document.getElementById('booking-total').innerText = `$${bTotal.toFixed(2)}`;
+
+            const sList = document.getElementById('shop-list-items');
+            sList.innerHTML = shopCart.map(i => itemRowHtml(i, 'shop')).join('') || '<p style="color:#444; text-align:center; padding:2rem;">Your bag is empty.</p>';
+            const sTotal = shopCart.reduce((a,b) => a + b.price, 0);
+            document.getElementById('shop-total').innerText = `$${sTotal.toFixed(2)}`;
+
+            lucide.createIcons();
+        }
+
+        function itemRowHtml(item, type) {
+            return `
+                <div style="display:flex; gap:1rem; align-items:center; padding:1rem 0; border-bottom:1px solid #1a1a1a;">
+                    <img src="${item.img}" style="width:50px; height:50px; border-radius:4px; object-fit:cover;">
+                    <div style="flex-grow:1;">
+                        <h5 style="font-size:0.85rem;">${item.name}</h5>
+                        <p style="color:var(--primary-gold); font-size:0.8rem;">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <i data-lucide="trash-2" onclick="removeItem('${type}', ${item.uid})" style="width:16px; color:#ff4d4d; cursor:pointer;"></i>
+                </div>
+            `;
+        }
+
+        function goToFinalStep(type) {
+            activeProcess = type;
+            const data = type === 'booking' ? bookingCart : shopCart;
+            if(data.length === 0) return notify("Your selection is empty!");
+
+            document.getElementById('checkout-title').innerText = type === 'booking' ? 'Confirm Appointment' : 'Complete Shopping';
+            document.getElementById('booking-fields').style.display = type === 'booking' ? 'block' : 'none';
+            
+            const summary = document.getElementById('summary-content');
+            summary.innerHTML = data.map(i => `
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.9rem;">
+                    <span>${i.name}</span>
+                    <span>$${i.price.toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            const total = data.reduce((a,b) => a + b.price, 0);
+            document.getElementById('grand-total').innerText = `$${total.toFixed(2)}`;
+
+            showPage('checkout');
+        }
+
+        function handleFinish(e) {
+            e.preventDefault();
+            notify("Confirmed! See you soon.");
+            if(activeProcess === 'booking') bookingCart = [];
+            else shopCart = [];
+            updateStorage();
+            setTimeout(() => showPage('home'), 2000);
+        }
+
+        function init() {
+            const sGrid = document.getElementById('services-grid');
+            sGrid.innerHTML = SERVICES.map(s => `
+                <div class="item-card">
+                    <div class="item-img-box"><img src="${s.img}" class="item-img"></div>
+                    <div class="item-content">
+                        <h3>${s.name}</h3>
+                        <div class="item-price">$${s.price.toFixed(2)}</div>
+                        <button class="btn btn-outline" style="width:100%" onclick="addToBooking('${s.id}')">Reserve</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const pGrid = document.getElementById('shop-grid');
+            pGrid.innerHTML = PRODUCTS.map(p => `
+                <div class="item-card">
+                    <div class="item-img-box"><img src="${p.img}" class="item-img"></div>
+                    <div class="item-content">
+                        <h3>${p.name}</h3>
+                        <div class="item-price">$${p.price.toFixed(2)}</div>
+                        <button class="btn btn-gold" style="width:100%" onclick="addToShop('${p.id}')">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+
+            renderUI();
+            lucide.createIcons();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
